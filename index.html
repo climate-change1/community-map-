@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Community Helper Map</title>
+
+<style>
+body {
+font-family: Arial, sans-serif;
+background: #eef2f3;
+text-align: center;
+}
+
+#map {
+position: relative;
+width: 700px;
+height: 450px;
+margin: 20px auto;
+background: #cce5ff;
+border: 4px solid #333;
+border-radius: 10px;
+}
+
+.place {
+position: absolute;
+padding: 8px 12px;
+background: #4CAF50;
+color: white;
+border-radius: 10px;
+cursor: pointer;
+font-size: 14px;
+}
+
+#panel {
+width: 700px;
+margin: auto;
+background: white;
+padding: 15px;
+border-radius: 10px;
+border: 2px solid #333;
+text-align: left;
+}
+
+#score {
+font-size: 20px;
+margin-bottom: 10px;
+text-align: center;
+}
+
+.completed {
+background: gray !important;
+cursor: default;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌍 Community Helper Map</h1>
+<p>Click a place, complete the task, and learn how it helps your community.</p>
+
+<div id="map">
+<div class="place" style="top:40px; left:80px;" onclick="openTask(0)">🌳 Park</div>
+<div class="place" style="top:200px; left:90px;" onclick="openTask(1)">🏫 School</div>
+<div class="place" style="top:90px; left:300px;" onclick="openTask(2)">🌊 River</div>
+<div class="place" style="top:300px; left:250px;" onclick="openTask(3)">🏪 Store</div>
+<div class="place" style="top:180px; left:500px;" onclick="openTask(4)">🏥 Hospital</div>
+<div class="place" style="top:50px; left:520px;" onclick="openTask(5)">🚲 Bike Path</div>
+</div>
+
+<div id="panel">
+<div id="score">Score: 0</div>
+<div id="taskInfo">Click a place on the map to begin.</div>
+</div>
+
+<script>
+let score = 0;
+let currentTask = null;
+
+const tasks = [
+{
+place: "Park",
+task: "Pick up litter in the park",
+help: "Keeping parks clean protects animals, prevents pollution, and makes the park safe and enjoyable for everyone.",
+done: false
+},
+{
+place: "School",
+task: "Turn off lights and electronics when not in use",
+help: "Saving energy lowers electricity costs and reduces pollution from power plants.",
+done: false
+},
+{
+place: "River",
+task: "Make sure trash stays out of the water",
+help: "Clean water keeps fish alive and provides safe water for people and wildlife.",
+done: false
+},
+{
+place: "Store",
+task: "Use reusable bags instead of plastic",
+help: "Reusable bags reduce plastic waste that can harm animals and the environment.",
+done: false
+},
+{
+place: "Hospital",
+task: "Wash hands properly",
+help: "Handwashing stops germs from spreading and keeps patients and workers healthy.",
+done: false
+},
+{
+place: "Bike Path",
+task: "Choose biking or walking instead of driving",
+help: "Biking reduces air pollution and helps people stay healthy and active.",
+done: false
+}
+];
+
+function openTask(index) {
+if (tasks[index].done) return;
+
+currentTask = index;
+
+document.getElementById("taskInfo").innerHTML = `
+<h3>${tasks[index].place}</h3>
+<p><strong>Task:</strong> ${tasks[index].task}</p>
+
+<label>
+<input type="checkbox" id="completeBox">
+I completed this task
+</label>
+
+<p><em>Why this helps the community:</em></p>
+<p>${tasks[index].help}</p>
+
+<button onclick="completeTask()">Finish Task</button>
+`;
+}
+
+function completeTask() {
+if (!document.getElementById("completeBox").checked) {
+alert("Please check the box to confirm you completed the task!");
+return;
+}
+
+tasks[currentTask].done = true;
+score += 10;
+
+document.getElementById("score").innerText = "Score: " + score;
+document.getElementById("taskInfo").innerHTML =
+"✅ Task completed! You helped your community.";
+
+document.getElementsByClassName("place")[currentTask]
+.classList.add("completed");
+}
+</script>
+
+</body>
+</html>
